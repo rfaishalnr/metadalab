@@ -1,0 +1,984 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+/* ============================================================
+   Material 3 standar (mode gelap)
+   Token warna memakai palet tonal baseline Material 3.
+   --s adalah skala global. 0.9 berarti 90% dari ukuran semula.
+   ============================================================ */
+
+:root {
+  --s: 0.9;
+
+  /* Warna */
+  --md-primary: #d0bcff;
+  --md-on-primary: #381e72;
+  --md-primary-container: #4f378b;
+  --md-on-primary-container: #eaddff;
+  --md-surface: #141218;
+  --md-surface-container-low: #1d1b20;
+  --md-surface-container: #211f26;
+  --md-surface-container-high: #2b2930;
+  --md-surface-container-highest: #36343b;
+  --md-on-surface: #e6e1e5;
+  --md-on-surface-variant: #cac4d0;
+  --md-outline: #938f99;
+  --md-outline-variant: #49454f;
+  --md-error: #f2b8b5;
+  --md-success: #a8dbb9;
+
+  /* Sudut (skala M3 dalam dp) */
+  --radius-s: calc(8px * var(--s));
+  --radius-m: calc(12px * var(--s));
+  --radius-l: calc(16px * var(--s));
+  --radius-xl: calc(28px * var(--s));
+
+  /* Gerakan M3 */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --dur-short: 200ms;
+  --dur-medium: 300ms;
+
+  --gutter: clamp(16px, 3vw, 72px);
+  --content-max: calc(2200px * var(--s));
+
+  font-family: "Roboto", system-ui, sans-serif;
+  color: var(--md-on-surface);
+  background: var(--md-surface);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--md-surface);
+}
+
+/* Konten di atas latar cover (z-index 0). */
+#app {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.muted {
+  color: var(--md-on-surface-variant);
+}
+
+.small {
+  font-size: calc(12px * var(--s));
+}
+
+/* ============================================================
+   Latar cover blur, mengikuti lagu yang dipilih.
+   Ini identitas utama aplikasi: warna cover membantu mengenali lagu.
+   ============================================================ */
+
+#bgCover {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 600ms var(--ease-standard);
+}
+
+#bgCover.is-on {
+  opacity: 1;
+}
+
+#bgCover img {
+  position: absolute;
+  inset: -8%;
+  width: 116%;
+  height: 116%;
+  max-width: none;
+  object-fit: cover;
+  filter: blur(clamp(28px, 4vw, 72px));
+  transform: scale(1.05);
+}
+
+/* Lapisan gelap agar teks tetap terbaca di atas warna cover. */
+#bgCover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 18, 24, 0.82);
+}
+
+/* ============================================================
+   Topbar (Top App Bar)
+   ============================================================ */
+
+.topbar {
+  min-height: calc(64px * var(--s));
+  padding: calc(12px * var(--s)) var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(12px * var(--s));
+  background: var(--md-surface-container);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: calc(10px * var(--s));
+  color: var(--md-on-surface);
+  font: 500 clamp(calc(16px * var(--s)), calc((0.4vw + 14px) * var(--s)), calc(20px * var(--s))) "Roboto", sans-serif;
+}
+
+.brand-mark {
+  width: calc(32px * var(--s));
+  height: calc(32px * var(--s));
+  border-radius: var(--radius-m);
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  display: grid;
+  place-items: center;
+  font-size: calc(18px * var(--s));
+}
+
+.brand .muted {
+  font-weight: 400;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: calc(12px * var(--s));
+}
+
+.local-pill {
+  font-size: calc(12px * var(--s));
+  color: var(--md-on-surface-variant);
+  display: flex;
+  align-items: center;
+  gap: calc(6px * var(--s));
+}
+
+.local-pill i {
+  width: calc(8px * var(--s));
+  height: calc(8px * var(--s));
+  border-radius: 50%;
+  background: var(--md-success);
+}
+
+/* ============================================================
+   Area utama dan hero
+   ============================================================ */
+
+main {
+  width: min(100% - 2 * var(--gutter), var(--content-max));
+  margin: 0 auto;
+  padding: clamp(calc(24px * var(--s)), calc(3vw * var(--s)), calc(64px * var(--s))) 0 calc(32px * var(--s));
+  display: grid;
+  gap: clamp(calc(20px * var(--s)), calc(2.4vw * var(--s)), calc(40px * var(--s)));
+  min-width: 0;
+}
+
+.hero {
+  text-align: left;
+}
+
+.eyebrow {
+  font-size: clamp(calc(11px * var(--s)), calc((0.3vw + 10px) * var(--s)), calc(13px * var(--s)));
+  letter-spacing: 0.08em;
+  color: var(--md-primary);
+  font-weight: 500;
+}
+
+.hero h1 {
+  font: 400 clamp(calc(2rem * var(--s)), calc(4.2vw * var(--s)), calc(5.5rem * var(--s))) / 1.1 "Roboto", sans-serif;
+  letter-spacing: -0.01em;
+  margin: calc(8px * var(--s)) 0;
+}
+
+.hero h1 span {
+  color: var(--md-primary);
+}
+
+.hero p {
+  color: var(--md-on-surface-variant);
+  font-size: clamp(calc(14px * var(--s)), calc((0.3vw + 12px) * var(--s)), calc(18px * var(--s)));
+  margin: 0;
+}
+
+/* ============================================================
+   Area upload (Surface Container)
+   ============================================================ */
+
+.dropzone {
+  position: relative;
+  overflow: hidden;
+  border: 1px dashed var(--md-outline);
+  background: var(--md-surface-container-low);
+  border-radius: var(--radius-xl);
+  min-height: clamp(calc(200px * var(--s)), calc(34vh * var(--s)), calc(480px * var(--s)));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(calc(24px * var(--s)), calc(3vw * var(--s)), calc(64px * var(--s)));
+  text-align: center;
+  transition: border-color var(--dur-short) var(--ease-standard), background-color var(--dur-short) var(--ease-standard);
+}
+
+.dropzone.dragging {
+  border-color: var(--md-primary);
+  background: var(--md-surface-container-high);
+}
+
+/* Bilah progres tipis saat file sedang dibaca (indeterminate). */
+.dropzone.is-busy::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(4px * var(--s));
+  background: linear-gradient(90deg, transparent, var(--md-primary), transparent);
+  background-size: 40% 100%;
+  background-repeat: no-repeat;
+  animation: md-indeterminate 1.4s var(--ease-standard) infinite;
+}
+
+@keyframes md-indeterminate {
+  from {
+    background-position: -40% 0;
+  }
+  to {
+    background-position: 140% 0;
+  }
+}
+
+.upload-icon {
+  width: clamp(calc(44px * var(--s)), calc(2.6vw * var(--s)), calc(60px * var(--s)));
+  height: clamp(calc(44px * var(--s)), calc(2.6vw * var(--s)), calc(60px * var(--s)));
+  border-radius: var(--radius-l);
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  display: grid;
+  place-items: center;
+  font-size: clamp(calc(24px * var(--s)), calc(1.6vw * var(--s)), calc(34px * var(--s)));
+  margin-bottom: calc(12px * var(--s));
+  transition: transform var(--dur-medium) var(--ease-standard);
+}
+
+.dropzone.dragging .upload-icon {
+  transform: translateY(calc(-4px * var(--s)));
+}
+
+.dropzone h2 {
+  font: 400 clamp(calc(18px * var(--s)), calc((0.8vw + 12px) * var(--s)), calc(26px * var(--s))) "Roboto", sans-serif;
+  margin: calc(2px * var(--s)) 0 calc(4px * var(--s));
+}
+
+.dropzone p {
+  color: var(--md-on-surface-variant);
+  font-size: clamp(calc(13px * var(--s)), calc((0.3vw + 11px) * var(--s)), calc(16px * var(--s)));
+  margin: 0 0 calc(16px * var(--s));
+}
+
+.dropzone small {
+  font-size: clamp(calc(11px * var(--s)), calc((0.3vw + 10px) * var(--s)), calc(13px * var(--s)));
+  color: var(--md-outline);
+  margin-top: calc(14px * var(--s));
+  line-height: 1.6;
+}
+
+/* ============================================================
+   Tombol (Filled, Outlined, Text). Target sentuh minimal 44px.
+   ============================================================ */
+
+.btn {
+  min-height: calc(40px * var(--s));
+  border: 1px solid transparent;
+  border-radius: calc(20px * var(--s));
+  padding: calc(10px * var(--s)) clamp(calc(16px * var(--s)), calc(1.2vw * var(--s)), calc(24px * var(--s)));
+  font: 500 clamp(calc(13px * var(--s)), calc((0.3vw + 12px) * var(--s)), calc(15px * var(--s))) "Roboto", sans-serif;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-short) var(--ease-standard),
+    transform 120ms var(--ease-standard),
+    border-color var(--dur-short) var(--ease-standard);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+/* Filled */
+.btn-primary {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  min-height: calc(44px * var(--s));
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #dcc9ff;
+}
+
+/* Outlined */
+.btn-outline {
+  background: transparent;
+  border-color: var(--md-outline);
+  color: var(--md-primary);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--md-primary) 10%, transparent);
+}
+
+/* Text */
+.btn-quiet {
+  background: transparent;
+  color: var(--md-primary);
+}
+
+.btn-quiet:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--md-primary) 10%, transparent);
+}
+
+.text-button {
+  align-self: flex-start;
+  min-height: calc(36px * var(--s));
+  border: 0;
+  background: none;
+  padding: 0 calc(8px * var(--s));
+  color: var(--md-primary);
+  font: 500 clamp(calc(12px * var(--s)), calc((0.3vw + 11px) * var(--s)), calc(14px * var(--s))) "Roboto", sans-serif;
+  border-radius: calc(18px * var(--s));
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-standard);
+}
+
+.text-button:hover {
+  background: color-mix(in srgb, var(--md-primary) 10%, transparent);
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(8px * var(--s));
+  margin: calc(16px * var(--s)) 0 calc(12px * var(--s));
+}
+
+/* ============================================================
+   Toolbar
+   ============================================================ */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: calc(16px * var(--s));
+}
+
+.toolbar h2 {
+  font: 400 clamp(calc(20px * var(--s)), calc((0.6vw + 14px) * var(--s)), calc(28px * var(--s))) "Roboto", sans-serif;
+  margin: 0;
+}
+
+.toolbar p {
+  font-size: calc(12px * var(--s));
+  color: var(--md-on-surface-variant);
+  margin: calc(2px * var(--s)) 0 0;
+}
+
+.count {
+  font: 500 calc(12px * var(--s)) "Roboto", sans-serif;
+  color: var(--md-on-primary-container);
+  background: var(--md-primary-container);
+  padding: calc(2px * var(--s)) calc(8px * var(--s));
+  border-radius: var(--radius-s);
+  vertical-align: middle;
+}
+
+.toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: calc(8px * var(--s));
+  flex: 1 1 auto;
+}
+
+/* Text field (Filled) */
+.search {
+  flex: 1 1 calc(240px * var(--s));
+  min-width: min(100%, calc(220px * var(--s)));
+  min-height: calc(40px * var(--s));
+  border: 0;
+  border-bottom: 1px solid var(--md-outline);
+  border-radius: var(--radius-s) var(--radius-s) 0 0;
+  background: var(--md-surface-container-highest);
+  color: var(--md-on-surface);
+  padding: calc(10px * var(--s)) calc(14px * var(--s));
+  font: clamp(calc(13px * var(--s)), calc((0.3vw + 12px) * var(--s)), calc(15px * var(--s))) "Roboto", sans-serif;
+  outline: none;
+  transition: border-color var(--dur-short) var(--ease-standard);
+}
+
+.search:focus {
+  border-bottom: 2px solid var(--md-primary);
+}
+
+/* ============================================================
+   Area kerja: daftar dan detail
+   ============================================================ */
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(calc(14px * var(--s)), calc(1.8vw * var(--s)), calc(32px * var(--s)));
+  align-items: start;
+}
+
+.track-panel,
+.detail-panel {
+  min-width: 0;
+  background: var(--md-surface-container);
+  border-radius: var(--radius-l);
+  min-height: calc(320px * var(--s));
+  overflow: hidden;
+}
+
+.empty-state,
+.detail-placeholder {
+  min-height: calc(320px * var(--s));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: calc(28px * var(--s));
+  color: var(--md-on-surface-variant);
+  gap: calc(8px * var(--s));
+}
+
+.empty-state strong,
+.detail-placeholder strong {
+  color: var(--md-on-surface);
+  font: 500 clamp(calc(14px * var(--s)), calc((0.3vw + 13px) * var(--s)), calc(16px * var(--s))) "Roboto", sans-serif;
+}
+
+.empty-state span,
+.detail-placeholder span {
+  font-size: clamp(calc(12px * var(--s)), calc((0.3vw + 11px) * var(--s)), calc(14px * var(--s)));
+  max-width: calc(240px * var(--s));
+  line-height: 1.6;
+}
+
+.empty-note {
+  width: calc(48px * var(--s));
+  height: calc(48px * var(--s));
+  border-radius: var(--radius-l);
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  display: grid;
+  place-items: center;
+  font-size: calc(24px * var(--s));
+  margin-bottom: calc(4px * var(--s));
+}
+
+.list-empty {
+  padding: calc(16px * var(--s));
+  margin: 0;
+}
+
+/* ============================================================
+   Daftar lagu (List items dengan state layer)
+   ============================================================ */
+
+.track-list {
+  display: flex;
+  flex-direction: column;
+  padding: calc(6px * var(--s));
+  gap: calc(2px * var(--s));
+}
+
+.track-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(12px * var(--s));
+  width: 100%;
+  min-height: calc(60px * var(--s));
+  padding: calc(8px * var(--s)) calc(12px * var(--s));
+  border: 0;
+  border-radius: var(--radius-m);
+  background: transparent;
+  text-align: left;
+  color: var(--md-on-surface);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-short) var(--ease-standard),
+    transform 120ms var(--ease-standard);
+}
+
+.track-item:hover {
+  background: color-mix(in srgb, var(--md-on-surface) 8%, transparent);
+}
+
+.track-item:active {
+  transform: scale(0.98);
+}
+
+.track-item.active {
+  background: var(--md-secondary-container, #4a4458);
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.mini-cover {
+  width: clamp(calc(42px * var(--s)), calc(2.6vw * var(--s)), calc(56px * var(--s)));
+  height: clamp(calc(42px * var(--s)), calc(2.6vw * var(--s)), calc(56px * var(--s)));
+  flex: 0 0 auto;
+  border-radius: var(--radius-s);
+  background: var(--md-surface-container-highest);
+  display: grid;
+  place-items: center;
+  color: var(--md-primary);
+  overflow: hidden;
+  font-size: calc(18px * var(--s));
+}
+
+.mini-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.track-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: calc(2px * var(--s));
+  flex: 1;
+}
+
+.track-copy strong,
+.track-copy small,
+.track-copy em {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.track-copy strong {
+  font-size: clamp(calc(13px * var(--s)), calc((0.3vw + 12px) * var(--s)), calc(15px * var(--s)));
+  font-weight: 500;
+}
+
+.track-copy small {
+  font-size: clamp(calc(11px * var(--s)), calc((0.3vw + 10px) * var(--s)), calc(13px * var(--s)));
+  color: var(--md-on-surface-variant);
+}
+
+.track-copy em {
+  font-size: clamp(calc(10px * var(--s)), calc((0.3vw + 9px) * var(--s)), calc(12px * var(--s)));
+  color: var(--md-outline);
+  font-style: normal;
+}
+
+.track-item.active .track-copy small,
+.track-item.active .track-copy em {
+  color: var(--md-on-primary-container);
+}
+
+.track-duration {
+  font-size: clamp(calc(11px * var(--s)), calc((0.3vw + 10px) * var(--s)), calc(13px * var(--s)));
+  color: var(--md-on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   Panel detail
+   ============================================================ */
+
+.detail-panel {
+  padding: clamp(calc(16px * var(--s)), calc(2vw * var(--s)), calc(32px * var(--s)));
+  animation: md-enter var(--dur-medium) var(--ease-standard) both;
+}
+
+@keyframes md-enter {
+  from {
+    opacity: 0;
+    transform: translateY(calc(8px * var(--s)));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(calc(14px * var(--s)), calc(1.6vw * var(--s)), calc(24px * var(--s)));
+}
+
+/* Cover persegi dengan sudut M3 besar. */
+.cover-large {
+  position: relative;
+  width: clamp(calc(130px * var(--s)), calc(20vw * var(--s)), calc(320px * var(--s)));
+  height: clamp(calc(130px * var(--s)), calc(20vw * var(--s)), calc(320px * var(--s)));
+  flex: 0 0 auto;
+  border-radius: var(--radius-l);
+  background: var(--md-surface-container-highest);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  color: var(--md-primary);
+  font-size: calc(40px * var(--s));
+}
+
+.cover-large img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.track-heading {
+  min-width: 0;
+  flex: 1 1 calc(240px * var(--s));
+}
+
+.track-heading h2 {
+  font: 400 clamp(calc(22px * var(--s)), calc((1.4vw + 12px) * var(--s)), calc(36px * var(--s))) "Roboto", sans-serif;
+  margin: calc(6px * var(--s)) 0 calc(2px * var(--s));
+  overflow-wrap: anywhere;
+}
+
+.detail-artist {
+  font-size: clamp(calc(14px * var(--s)), calc((0.5vw + 12px) * var(--s)), calc(18px * var(--s)));
+  color: var(--md-on-surface-variant);
+  margin: 0 0 calc(10px * var(--s));
+}
+
+.file-chip {
+  font-size: clamp(calc(11px * var(--s)), calc((0.3vw + 10px) * var(--s)), calc(13px * var(--s)));
+  color: var(--md-on-surface-variant);
+  background: var(--md-surface-container-highest);
+  border-radius: var(--radius-s);
+  padding: calc(4px * var(--s)) calc(8px * var(--s));
+  display: inline-block;
+}
+
+.audio-player {
+  width: 100%;
+  height: calc(40px * var(--s));
+  margin-bottom: calc(16px * var(--s));
+  color-scheme: dark;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(12px * var(--s));
+  border-bottom: 1px solid var(--md-outline-variant);
+  padding: calc(10px * var(--s)) 0;
+  margin: calc(8px * var(--s)) 0;
+}
+
+.section-title h3 {
+  font: 500 clamp(calc(14px * var(--s)), calc((0.4vw + 12px) * var(--s)), calc(16px * var(--s))) "Roboto", sans-serif;
+  margin: 0;
+  color: var(--md-primary);
+}
+
+.section-title span {
+  font-size: clamp(calc(11px * var(--s)), calc((0.3vw + 10px) * var(--s)), calc(13px * var(--s)));
+  color: var(--md-on-surface-variant);
+}
+
+/* ============================================================
+   Tabel metadata
+   ============================================================ */
+
+.metadata-table {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(260px * var(--s))), 1fr));
+  column-gap: clamp(calc(16px * var(--s)), calc(2vw * var(--s)), calc(32px * var(--s)));
+}
+
+.meta-row {
+  display: flex;
+  flex-direction: column;
+  gap: calc(2px * var(--s));
+  padding: calc(8px * var(--s)) 0;
+  border-bottom: 1px solid var(--md-outline-variant);
+  min-width: 0;
+}
+
+.meta-row span {
+  font-size: clamp(calc(10px * var(--s)), calc((0.3vw + 9px) * var(--s)), calc(12px * var(--s)));
+  color: var(--md-on-surface-variant);
+  letter-spacing: 0.04em;
+}
+
+.meta-row strong {
+  font-size: clamp(calc(12px * var(--s)), calc((0.3vw + 11px) * var(--s)), calc(14px * var(--s)));
+  font-weight: 400;
+  color: var(--md-on-surface);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  max-height: calc(110px * var(--s));
+  overflow: auto;
+}
+
+/* ============================================================
+   Artwork: kartu grid, gambar persegi di atas, teks di bawah
+   ============================================================ */
+
+.artwork-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(220px * var(--s))), 1fr));
+  gap: clamp(calc(10px * var(--s)), calc(1vw * var(--s)), calc(16px * var(--s)));
+}
+
+.artwork-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(10px * var(--s));
+  padding: clamp(calc(8px * var(--s)), calc(0.8vw * var(--s)), calc(12px * var(--s)));
+  background: var(--md-surface-container-low);
+  border-radius: var(--radius-m);
+  min-width: 0;
+  transition: background-color var(--dur-short) var(--ease-standard);
+}
+
+.artwork-card:hover {
+  background: var(--md-surface-container-high);
+}
+
+.artwork-card > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--radius-s);
+  background: var(--md-surface-container-highest);
+}
+
+.artwork-card > div {
+  display: grid;
+  gap: calc(4px * var(--s));
+  min-width: 0;
+  width: 100%;
+}
+
+.artwork-card strong {
+  font: 500 clamp(calc(12px * var(--s)), calc((0.3vw + 11px) * var(--s)), calc(14px * var(--s))) "Roboto", sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.artwork-card small {
+  font-size: clamp(calc(10px * var(--s)), calc((0.3vw + 9px) * var(--s)), calc(12px * var(--s)));
+  color: var(--md-on-surface-variant);
+  overflow-wrap: anywhere;
+}
+
+/* ============================================================
+   Native tags (Expansion panel)
+   ============================================================ */
+
+.native-tags details {
+  border-radius: var(--radius-m);
+  background: var(--md-surface-container-low);
+  margin: calc(6px * var(--s)) 0;
+  padding: calc(8px * var(--s)) calc(12px * var(--s));
+}
+
+.native-tags summary {
+  font-size: clamp(calc(12px * var(--s)), calc((0.3vw + 11px) * var(--s)), calc(14px * var(--s)));
+  cursor: pointer;
+  color: var(--md-on-surface);
+}
+
+.native-tags summary span {
+  color: var(--md-on-surface-variant);
+  margin-left: calc(8px * var(--s));
+  font-size: clamp(calc(10px * var(--s)), calc((0.3vw + 9px) * var(--s)), calc(12px * var(--s)));
+}
+
+.native-list {
+  margin-top: calc(8px * var(--s));
+}
+
+.native-list .meta-row {
+  display: grid;
+  grid-template-columns: minmax(calc(70px * var(--s)), 0.5fr) minmax(0, 1fr);
+  gap: calc(10px * var(--s));
+}
+
+.native-list .meta-row span {
+  letter-spacing: 0;
+}
+
+/* ============================================================
+   Peringatan (Inline), status, footer
+   ============================================================ */
+
+.warning {
+  padding: calc(12px * var(--s));
+  background: color-mix(in srgb, var(--md-error) 14%, transparent);
+  color: var(--md-error);
+  border-radius: var(--radius-m);
+  font-size: calc(12px * var(--s));
+  margin-top: calc(12px * var(--s));
+}
+
+.status {
+  min-height: calc(20px * var(--s));
+  color: var(--md-on-surface-variant);
+  font-size: clamp(calc(12px * var(--s)), calc((0.3vw + 11px) * var(--s)), calc(14px * var(--s)));
+  margin-top: calc(4px * var(--s));
+}
+
+.status.success {
+  color: var(--md-success);
+}
+
+.status.error {
+  color: var(--md-error);
+}
+
+footer {
+  text-align: center;
+  color: var(--md-outline);
+  font-size: clamp(calc(11px * var(--s)), calc((0.3vw + 10px) * var(--s)), calc(13px * var(--s)));
+  padding: calc(28px * var(--s)) 0 calc(10px * var(--s));
+}
+
+/* ============================================================
+   Layar lebar (desktop)
+   ============================================================ */
+
+@media (min-width: 1024px) {
+  .workspace {
+    grid-template-columns: minmax(calc(300px * var(--s)), 0.9fr) minmax(0, 1.4fr);
+  }
+
+  .track-list {
+    max-height: min(72vh, calc(1000px * var(--s)));
+    overflow-y: auto;
+  }
+
+  .detail-panel {
+    position: sticky;
+    top: calc(84px * var(--s));
+    max-height: calc(100vh - calc(104px * var(--s)));
+    overflow-y: auto;
+  }
+}
+
+/* ============================================================
+   Tablet dan ponsel
+   ============================================================ */
+
+@media (max-width: 900px) {
+  .toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .toolbar-actions {
+    justify-content: stretch;
+  }
+
+  .toolbar-actions .btn {
+    flex: 1 1 calc(50% - 8px);
+  }
+
+  .search {
+    flex-basis: 100%;
+  }
+
+  .track-panel {
+    min-height: calc(120px * var(--s));
+  }
+
+  .empty-state {
+    min-height: calc(140px * var(--s));
+  }
+}
+
+@media (max-width: 560px) {
+  .topbar {
+    padding: calc(10px * var(--s)) calc(14px * var(--s));
+  }
+
+  .local-pill {
+    display: none;
+  }
+
+  .detail-panel {
+    padding: calc(14px * var(--s));
+  }
+
+  .cover-large {
+    width: calc(96px * var(--s));
+    height: calc(96px * var(--s));
+  }
+
+  .track-heading h2 {
+    font-size: calc(20px * var(--s));
+  }
+
+  .metadata-table {
+    grid-template-columns: 1fr;
+  }
+
+  .artwork-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dropzone {
+    min-height: calc(190px * var(--s));
+  }
+
+  #bgCover img {
+    filter: blur(28px);
+  }
+}
+
+/* ============================================================
+   Kurangi gerakan: semua animasi dan transisi dimatikan
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
